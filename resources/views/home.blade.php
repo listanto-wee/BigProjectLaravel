@@ -1,0 +1,1 @@
+<h1>Selamat datang, {{ session('nama') }}</h1>

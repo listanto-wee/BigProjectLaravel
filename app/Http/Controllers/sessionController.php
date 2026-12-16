@@ -27,11 +27,12 @@ class sessionController extends Controller
             session([
                 'id' => $users->id,
                 'nama' => $users->name,
+                'email' => $users->email,
                 'role' => $users->role
             ]);
 
             if ($users->role == 'admin') {
-                return redirect('/welcome');
+                return redirect('/dash');
             }
 
             return redirect('/home');

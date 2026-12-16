@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\SessionController;
+use App\Http\Controllers\katalogController;
 
 // Halaman utama langsung diarahkan ke login
 Route::redirect('/', '/login');
@@ -15,20 +16,20 @@ Route::post('/login', [SessionController::class, 'authenticate'])
 // Logout
 Route::get('/logout', [SessionController::class, 'logout']);
 
-Route::get('/welcome', function () {
+Route::get('/dash', function () {
 
     if (session('role') != 'admin') {
         abort(403, 'Akses ditolak!');
     }
 
-    return view('welcome');
+    return view('home.index');
 
 });
 
 Route::get('/home', [katalogController::class, 'index'])
     ->name('home.index');
 
-Route::view('/home', 'home');
+
 
 Route::view('/dash', 'dashboard' );
 Route::view('/det', 'home.detail' );

@@ -4,6 +4,7 @@ import { bunny } from 'laravel-vite-plugin/fonts';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
+    
     plugins: [
         laravel({
             input: ['resources/css/app.css', 'resources/js/app.js'],
@@ -21,4 +22,8 @@ export default defineConfig({
             ignored: ['**/storage/framework/views/**'],
         },
     },
+    plugins: [
+    tailwindcss(),
+    // …
+  ],
 });

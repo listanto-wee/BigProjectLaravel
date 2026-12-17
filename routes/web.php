@@ -31,5 +31,7 @@ Route::get('/home', [katalogController::class, 'index'])
 
 
 
-Route::view('/dash', 'dashboard' );
-Route::view('/det', 'home.detail' );
+
+    Route::view('/dash', 'dashboard' );
+    Route::view('/det', 'home.detail' );
+    Route::get('/det/{id}', [katalogController::class, 'detail']);

@@ -19,4 +19,11 @@ class katalogController extends Controller
         ->get();
         return view('home.index', compact('katalog'));
     }
+
+    public function detail($id)
+    {
+        $katalog = product::findOrFail($id);
+        $rekomendasi = product::where('id', '!=', $id)->orderBy('id')->get();
+        return view('home.detail', compact('katalog', 'rekomendasi'));
+    }
 }

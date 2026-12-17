@@ -3,28 +3,33 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Migrations\Migration;
-use Illuminate\Database\Schema\Blueprint;
-use Illuminate\Support\Facades\Schema;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Customer extends Model
 {
-    public function up(): void{
-      Schema::create('customers', function (Blueprint $table) {
-            $table->id();
-            $table->foreignId('user_id')->nullable()->constrained('users')->nullOnDelete();
-            $table->string('customer_code')->unique();
-            $table->string('name');
-            $table->string('phone');
-            $table->string('email')->nullable();
-            $table->text('address');
-            $table->string('identity_number');
-            $table->timestamps();
-        });  
-    }
-    public function down(): void
+    protected $fillable = [
+        'user_id',
+        'customer_code',
+        'name',
+        'phone',
+        'email',
+        'address',
+        'identity_number',
+    ];
+
+    public function user(): BelongsTo
     {
-        Schema::dropIfExists('customers');
+        return $this->belongsTo(User::class);
+    }
+
+    public function bookings(): HasMany
+    {
+        return $this->hasMany(Booking::class);
+    }
+
+    public function orders(): HasMany
+    {
+        return $this->hasMany(Order::class);
     }
 }
-

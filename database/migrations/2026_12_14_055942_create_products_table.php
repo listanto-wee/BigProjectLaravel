@@ -16,7 +16,7 @@ return new class extends Migration
             $table->string('model')->nullable();
             $table->text('description')->nullable();
             $table->json('specifications')->nullable();
-            $table->decimal('price_per_day', 12, 2);
+            $table->decimal('price', 12, 2);
             $table->integer('stock')->default(0); // Jumlah stok produk
             $table->string('image')->nullable();
             $table->timestamps();

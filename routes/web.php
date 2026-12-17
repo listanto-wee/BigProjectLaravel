@@ -2,7 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\SessionController;
-use App\Http\Controllers\katalogController;
+use App\Http\Controllers\CustomerController;
 
 // Halaman utama langsung diarahkan ke login
 Route::redirect('/', '/login');
@@ -22,14 +22,16 @@ Route::get('/dash', function () {
         abort(403, 'Akses ditolak!');
     }
 
-    return view('home.index');
+    return view('tailwind.admin');
 
 });
 
-Route::get('/home', [katalogController::class, 'index'])
-    ->name('home.index');
+
+Route::view('/cust', 'cust');
+
+Route::middleware(['admin.only'])->group(function () {
+    Route::resource('customers', CustomerController::class);
+});
 
 
 
-Route::view('/dash', 'dashboard' );
-Route::view('/det', 'home.detail' );

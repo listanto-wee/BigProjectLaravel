@@ -3,6 +3,8 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\SessionController;
 use App\Http\Controllers\katalogController;
+use App\Http\Controllers\OrderController;
+use App\Http\Controllers\PaymentController;
 
 // Halaman utama langsung diarahkan ke login
 Route::redirect('/', '/login');
@@ -35,3 +37,19 @@ Route::get('/home', [katalogController::class, 'index'])
     Route::view('/dash', 'dashboard' );
     Route::view('/det', 'home.detail' );
     Route::get('/det/{id}', [katalogController::class, 'detail']);
+
+// Route Modul List Order (Anggota 2)
+Route::prefix('orders')->name('orders.')->group(function () {
+    Route::get('/', [OrderController::class, 'index'])->name('index');
+    Route::get('/create', [OrderController::class, 'create'])->name('create');
+    Route::post('/', [OrderController::class, 'store'])->name('store');
+    Route::get('/{order}', [OrderController::class, 'show'])->name('show');
+    Route::get('/{order}/edit', [OrderController::class, 'edit'])->name('edit');
+    Route::put('/{order}', [OrderController::class, 'update'])->name('update');
+    Route::patch('/{order}', [OrderController::class, 'update']);
+    Route::delete('/{order}', [OrderController::class, 'destroy'])->name('destroy');
+
+    // Pembayaran & Pengembalian Barang
+    Route::post('/{order}/payments', [PaymentController::class, 'store'])->name('payments.store');
+    Route::post('/{order}/return', [OrderController::class, 'processReturn'])->name('return');
+});

@@ -2,66 +2,138 @@
 
 namespace Database\Seeders;
 
-use App\Models\Product;
+use App\Models\Order;
 use Illuminate\Database\Seeder;
 
-class ProductSeeder extends Seeder
+class OrderSeeder extends Seeder
 {
     public function run(): void
     {
-        $products = [
+        $orders = [
             [
-                'category' => 'Kamera',
-                'name' => 'Kamera Mirrorless Full Frame',
-                'brand' => 'Sony',
-                'model' => 'A7 III',
-                'description' => 'Kamera serbaguna untuk foto event, liputan, dan video 4K.',
-                'specifications' => [
-                    'sensor' => '24.2 MP Full-Frame Exmor R CMOS',
-                    'video' => '4K 30fps / 1080p 120fps',
-                    'baterai' => 'NP-FZ100',
-                    'kelengkapan' => ['Body Kamera', '2 Baterai', 'Charger', 'Strap', 'Tas'],
-                ],
-                'price' => 250000.00,
-                'stock' => 4,
-                'image' => 'products/sony-a7iii.jpg',
+                'customer_id' => 1,
+                'created_by' => 1,
+                'order_code' => 'ORD-2026-001',
+                'start_date' => '2026-12-01',
+                'end_date' => '2026-12-03',
+                'total_price' => 500000,
+                'deposit' => 100000,
+                'status' => 'completed',
+                'returned_at' => '2026-12-03 16:00:00',
+                'notes' => 'Barang dikembalikan dalam kondisi baik.',
             ],
             [
-                'category' => 'Audio',
-                'name' => 'Wireless Microphone Dual',
-                'brand' => 'DJI',
-                'model' => 'Mic 2',
-                'description' => 'Sistem mikrofon nirkabel dengan kualitas suara jernih untuk konten dan event.',
-                'specifications' => [
-                    'jangkauan' => 'Hingga 250 meter (tanpa halangan)',
-                    'baterai_tx_rx' => 'Hingga 6 jam',
-                    'baterai_charging_case' => 'Hingga 18 jam',
-                    'kelengkapan' => ['2 Transmitter', '1 Receiver', 'Charging Case', 'Windscreen'],
-                ],
-                'price' => 100000.00,
-                'stock' => 6,
-                'image' => 'products/dji-mic-2.jpg',
+                'customer_id' => 2,
+                'created_by' => 1,
+                'order_code' => 'ORD-2026-002',
+                'start_date' => '2026-12-18',
+                'end_date' => '2026-12-20',
+                'total_price' => 750000,
+                'deposit' => 150000,
+                'status' => 'ongoing',
+                'returned_at' => null,
+                'notes' => 'Untuk keperluan dokumentasi acara.',
             ],
             [
-                'category' => 'Lighting',
-                'name' => 'LED Video Light COB',
-                'brand' => 'Godox',
-                'model' => 'SL60II Bi-Color',
-                'description' => 'Lampu studio ringkas dengan pengaturan suhu warna fleksibel.',
-                'specifications' => [
-                    'daya' => '75W',
-                    'color_temperature' => '2800K - 6500K',
-                    'cri_tlci' => 'CRI 96+ / TLCI 97+',
-                    'kelengkapan' => ['Unit Lampu', 'Reflector', 'Kabel Power', 'Pelindung Lampu'],
-                ],
-                'price' => 85000.00,
-                'stock' => 5,
-                'image' => 'products/godox-sl60ii-bi.jpg',
+                'customer_id' => 1,
+                'created_by' => 1,
+                'order_code' => 'ORD-2026-003',
+                'start_date' => '2026-12-22',
+                'end_date' => '2026-12-24',
+                'total_price' => 350000,
+                'deposit' => 100000,
+                'status' => 'confirmed',
+                'returned_at' => null,
+                'notes' => 'Penyewaan kedua customer.',
+            ],
+            [
+                'customer_id' => 3,
+                'created_by' => 1,
+                'order_code' => 'ORD-2026-004',
+                'start_date' => '2026-12-25',
+                'end_date' => '2026-12-27',
+                'total_price' => 1200000,
+                'deposit' => 300000,
+                'status' => 'draft',
+                'returned_at' => null,
+                'notes' => 'Menunggu konfirmasi customer.',
+            ],
+            [
+                'customer_id' => 4,
+                'created_by' => 1,
+                'order_code' => 'ORD-2026-005',
+                'start_date' => '2026-12-05',
+                'end_date' => '2026-12-07',
+                'total_price' => 900000,
+                'deposit' => 200000,
+                'status' => 'completed',
+                'returned_at' => '2026-12-07 14:30:00',
+                'notes' => 'Sewa kamera untuk acara pernikahan.',
+            ],
+            [
+                'customer_id' => 2,
+                'created_by' => 1,
+                'order_code' => 'ORD-2026-006',
+                'start_date' => '2026-12-21',
+                'end_date' => '2026-12-23',
+                'total_price' => 450000,
+                'deposit' => 100000,
+                'status' => 'confirmed',
+                'returned_at' => null,
+                'notes' => 'Penyewaan kedua customer.',
+            ],
+            [
+                'customer_id' => 5,
+                'created_by' => 1,
+                'order_code' => 'ORD-2026-007',
+                'start_date' => '2026-12-10',
+                'end_date' => '2026-12-12',
+                'total_price' => 600000,
+                'deposit' => 150000,
+                'status' => 'cancelled',
+                'returned_at' => null,
+                'notes' => 'Customer membatalkan pesanan.',
+            ],
+            [
+                'customer_id' => 3,
+                'created_by' => 1,
+                'order_code' => 'ORD-2026-008',
+                'start_date' => '2026-12-15',
+                'end_date' => '2026-12-17',
+                'total_price' => 800000,
+                'deposit' => 200000,
+                'status' => 'completed',
+                'returned_at' => '2026-12-17 17:00:00',
+                'notes' => 'Barang sudah diperiksa dan diterima.',
+            ],
+            [
+                'customer_id' => 4,
+                'created_by' => 1,
+                'order_code' => 'ORD-2026-009',
+                'start_date' => '2026-12-26',
+                'end_date' => '2026-12-28',
+                'total_price' => 1500000,
+                'deposit' => 300000,
+                'status' => 'draft',
+                'returned_at' => null,
+                'notes' => 'Penyewaan perangkat untuk produksi video.',
+            ],
+            [
+                'customer_id' => 5,
+                'created_by' => 1,
+                'order_code' => 'ORD-2026-010',
+                'start_date' => '2026-12-19',
+                'end_date' => '2026-12-21',
+                'total_price' => 400000,
+                'deposit' => 100000,
+                'status' => 'ongoing',
+                'returned_at' => null,
+                'notes' => 'Penyewaan kedua customer.',
             ],
         ];
 
-        foreach ($products as $product) {
-            Product::create($product);
+        foreach ($orders as $order) {
+            Order::create($order);
         }
     }
 }

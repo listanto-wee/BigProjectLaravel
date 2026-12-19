@@ -1,10 +1,18 @@
+@php
+    $navItems = [
+        ['label' => 'Home', 'href' => '/home',   'pattern' => 'home*'],
+        ['label' => 'My Orders',    'href' => '/myorder', 'pattern' => 'myorder*'],
+        ['label' => 'Billing',   'href' => '/billing','pattern' => 'billing*'],
+        ['label' => 'Settings',  'href' => '/settings','pattern' => 'settings*'],
+    ];
+@endphp
 
 <header class="bg-navy text-white sticky top-0 z-50 shadow-lg">
     <div class="max-w-7xl mx-auto px-5 lg:px-8">
         <div class="flex items-center justify-between h-20">
 
             <!-- LOGO -->
-            <a href="#" class="flex items-center gap-2">
+            <a href="/home" class="flex items-center gap-2">
                 <span class="grid h-12 w-32 place-content-center">
                     <img src="{{ asset('images/LogoHeader.png') }}" alt="Logo">
                 </span>
@@ -12,10 +20,24 @@
 
             <!-- NAVIGATION -->
             <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-300">
-                <a href="#" class="text-white border-b-2 border-primary py-2">Beranda</a>
-                <a href="#katalog" class="hover:text-white transition">Katalog</a>
-                <a href="#tentang" class="hover:text-white transition">Tentang Kami</a>
-                <a href="#kontak" class="hover:text-white transition">Kontak</a>
+
+
+                @php $isActive = request()->is('home*'); @endphp
+                <a href="/home"
+                @if ($isActive) aria-current="page" @endif
+                    @class([
+                        'hover:text-white transition',
+                        'text-white border-b-2 border-primary py-2'=>  $isActive
+                    ])>Home</a>
+
+                @php $isActive = request()->is('myorder*'); @endphp
+                <a href="/myorder/{{ session('id') }}"
+                @if ($isActive) aria-current="page" @endif
+                    @class([
+                        'hover:text-white transition',
+                        'text-white border-b-2 border-primary py-2'=>  $isActive
+                    ])>My Order</a>
+
             </nav>
 
             <!-- AUTH BUTTON -->

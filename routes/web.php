@@ -6,8 +6,11 @@ use App\Http\Controllers\Inventaris\MaintenanceController as InvMaintenanceContr
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\SessionController;
 use App\Http\Controllers\katalogController;
+use App\Http\Controllers\ListController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PaymentController;
+use App\Http\Controllers\MakeOrderController;
+
 
 // Halaman utama langsung diarahkan ke login
 Route::redirect('/', '/login');

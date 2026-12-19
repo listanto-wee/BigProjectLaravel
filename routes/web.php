@@ -35,3 +35,8 @@ Route::middleware(['admin.only'])->group(function () {
 
 
 
+
+    Route::view('/dash', 'dashboard' );
+    Route::view('/det', 'home.detail' );
+    Route::get('/det/{id}', [katalogController::class, 'detail']);
+  

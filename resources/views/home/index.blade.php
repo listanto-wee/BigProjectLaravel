@@ -171,7 +171,7 @@
 
                         </div>
 
-                        <a href="{{ url('/login') }}"
+                        <a href="/det/{{ $product['id'] }}"
                            class="block text-center bg-primary hover:bg-secondary text-white font-semibold text-sm py-3 rounded-lg mt-5 transition">
                             Sewa Sekarang
                         </a>

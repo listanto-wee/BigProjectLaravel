@@ -2,8 +2,9 @@
     $navItems = [
         ['label' => 'Dashboard', 'href' => '/dash',   'pattern' => 'dash*'],
         ['label' => 'Orders',    'href' => '/orders', 'pattern' => 'orders*'],
-        ['label' => 'Billing',   'href' => '/billing','pattern' => 'billing*'],
-        ['label' => 'Settings',  'href' => '/settings','pattern' => 'settings*'],
+        ['label' => 'Calendar',   'href' => '/calendar','pattern' => 'calendar*'],
+        ['label' => 'Customer',  'href' => '/customer','pattern' => 'customer*'],
+        ['label' => 'Inventaris',  'href' => '/inventaris','pattern' => 'inventaris*'],
     ];
 @endphp
 

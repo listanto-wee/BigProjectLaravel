@@ -19,7 +19,7 @@
 
 <body class="bg-black">
 
-    
+
     <div class="flex min-h-screen">
 
 

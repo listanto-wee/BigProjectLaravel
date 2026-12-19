@@ -12,7 +12,7 @@
   <div
     data-sidebar-overlay
     aria-hidden="true"
-    class="fixed inset-0 z-30 hidden bg-gray-900/50 max-lg:group-data-[sidebar=open]:block dark:bg-black/60"
+    class="fixed inset-0 z-30 hidden bg-gray-900/50 max-lg:group-data-[sidebar=open]:block dark:bg-white"
   ></div>
 
   <div

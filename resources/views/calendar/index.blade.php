@@ -4,20 +4,20 @@
     <meta charset="UTF-8">
     <title>U-SEWA - Kalender Rental</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <x-favicon />
+
 </head>
 <body class="bg-slate-100 text-slate-800">
 <div class="flex min-h-screen">
     <!-- Sidebar -->
-    <aside class="w-64 bg-[#152842] text-white p-6 space-y-4">
-        <h1 class="text-2xl font-bold tracking-wide mb-8">U-SEWA</h1>
-        <nav class="space-y-2 text-sm">
-            <a href="/dashboard" class="block px-3 py-2 rounded hover:bg-slate-700">Dashboard / Katalog</a>
-            <a href="/orders" class="block px-3 py-2 rounded hover:bg-slate-700">List Order</a>
-            <a href="/calendar" class="block px-3 py-2 rounded bg-slate-700 font-semibold">Kalender Rental</a>
-            <a href="/products" class="block px-3 py-2 rounded hover:bg-slate-700">Inventaris</a>
-            <a href="/customers" class="block px-3 py-2 rounded hover:bg-slate-700">Pelanggan</a>
-        </nav>
-    </aside>
+    @extends('layouts.app')
+
+    @section('content')
 
     <!-- Konten Utama -->
     <main class="flex-1 p-8">
@@ -225,6 +225,8 @@
             </div>
         </div>
     </main>
+
 </div>
 </body>
+@endsection
 </html>

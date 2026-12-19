@@ -10,6 +10,7 @@ use App\Http\Controllers\ListController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\MakeOrderController;
+use App\Http\Controllers\CustomerController;
 
 
 // Halaman utama langsung diarahkan ke login
@@ -30,7 +31,7 @@ Route::get('/dash', function () {
         abort(403, 'Akses ditolak!');
     }
 
-    return view('tailwind.admin');
+    return view('home.index');
 
 });
 
@@ -41,12 +42,14 @@ Route::middleware(['admin.only'])->group(function () {
     Route::resource('customers', CustomerController::class);
 });
 
-
+Route::get('/home', [KatalogController::class, 'index'])
+    ->name('home.index');
 
 
     Route::view('/dash', 'dashboard' );
     Route::view('/det', 'home.detail' );
     Route::get('/det/{id}', [katalogController::class, 'detail']);
+    Route::post('/make', [MakeOrderController::class, 'store'])->name('make-order.store');
 
 // Route Modul List Order (Anggota 2)
 Route::prefix('orders')->name('orders.')->group(function () {
@@ -94,3 +97,5 @@ Route::post('/bookings', [CalendarController::class, 'store'])->name('bookings.s
 Route::patch('/bookings/{booking}', [CalendarController::class, 'update'])->name('bookings.update');
 Route::patch('/bookings/{booking}/status', [CalendarController::class, 'updateStatus'])->name('bookings.updateStatus');
 Route::delete('/bookings/{booking}', [CalendarController::class, 'destroy'])->name('bookings.destroy');
+
+

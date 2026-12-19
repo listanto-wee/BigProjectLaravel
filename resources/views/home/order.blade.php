@@ -97,14 +97,10 @@
 
         </div>
 
-        <!-- PRODUCT INFORMATION -->
-        @foreach ($products as $product)
 
-            <div class="flex flex-col lg:flex-row lg:items-center gap-5 mb-5">
-
-                <!-- PRODUCT -->
+        <div class="flex flex-col lg:flex-row lg:items-center gap-5 mb-5">
+                @foreach ($products as $product)
                 <div class="flex items-center gap-4 flex-1">
-
                     <div class="w-24 h-24 shrink-0 bg-gray-100 rounded-xl overflow-hidden">
                         <img src="{{ $product->image }}"
                             alt="{{ $product->name }}"
@@ -130,8 +126,8 @@
                 </div>
 
             </div>
+            @endforeach
 
-        @endforeach
 
         <!-- RENTAL DATE -->
         <div class="grid grid-cols-2 gap-5 lg:w-64">
@@ -189,6 +185,7 @@
 
     </form>
 
+        </div>
         </div>
 
     </div>

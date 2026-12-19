@@ -3,7 +3,7 @@
         ['label' => 'Dashboard', 'href' => '/dash',   'pattern' => 'dash*'],
         ['label' => 'Orders',    'href' => '/orders', 'pattern' => 'orders*'],
         ['label' => 'Calendar',   'href' => '/calendar','pattern' => 'calendar*'],
-        ['label' => 'Customer',  'href' => '/customer','pattern' => 'customer*'],
+        ['label' => 'Customer',  'href' => '/customers','pattern' => 'customer*'],
         ['label' => 'Inventaris',  'href' => '/inventaris','pattern' => 'inventaris*'],
     ];
 @endphp

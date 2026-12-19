@@ -87,3 +87,10 @@ Route::get('/myorder/{id}', [ListController::class, 'myorder']);
 
 Route::post('/order/{id}/cancel', [MakeOrderController::class, 'cancel'])
     ->name('order.cancel');
+use App\Http\Controllers\CalendarController;
+
+Route::get('/calendar', [CalendarController::class, 'index'])->name('calendar.index');
+Route::post('/bookings', [CalendarController::class, 'store'])->name('bookings.store');
+Route::patch('/bookings/{booking}', [CalendarController::class, 'update'])->name('bookings.update');
+Route::patch('/bookings/{booking}/status', [CalendarController::class, 'updateStatus'])->name('bookings.updateStatus');
+Route::delete('/bookings/{booking}', [CalendarController::class, 'destroy'])->name('bookings.destroy');

@@ -35,7 +35,7 @@
         <label class="mb-1 block text-sm font-medium">Foto</label>
         <input type="file" name="image" accept="image/*" class="w-full text-sm">
         @if (!empty($product->image))
-            <img src="{{ asset('storage/' . $product->image) }}" class="mt-2 h-16 rounded">
+            <img src="{{ $product->image }}" class="mt-2 h-16 rounded">
         @endif
     </div>
     <div class="md:col-span-2">

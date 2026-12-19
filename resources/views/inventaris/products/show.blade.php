@@ -7,7 +7,7 @@
 
 <div class="mt-3 mb-8 flex gap-6 rounded-xl bg-white p-6 shadow-sm">
     @if ($product->image)
-        <img src="{{ asset('storage/' . $product->image) }}" class="h-40 w-40 rounded-lg object-cover">
+        <img src="{{ $product->image }}" class="h-40 w-40 rounded-lg object-cover">
     @endif
     <div class="flex-1">
         <div class="text-xs font-medium uppercase" style="color: var(--biru)">{{ $product->category }}</div>

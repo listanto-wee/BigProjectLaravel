@@ -38,7 +38,7 @@
                 <tr class="border-t border-slate-100">
                     <td class="px-4 py-3">
                         @if ($p->image)
-                            <img src="{{ asset('storage/' . $p->image) }}" class="h-12 w-12 rounded object-cover">
+                            <img src="{{ $p->image }}" class="h-12 w-12 rounded object-cover">
                         @else
                             <div class="h-12 w-12 rounded bg-slate-200"></div>
                         @endif

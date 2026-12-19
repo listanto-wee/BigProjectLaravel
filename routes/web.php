@@ -1,5 +1,8 @@
 <?php
 
+use App\Http\Controllers\Inventaris\ProductController as InvProductController;
+use App\Http\Controllers\Inventaris\ProductUnitController as InvUnitController;
+use App\Http\Controllers\Inventaris\MaintenanceController as InvMaintenanceController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\SessionController;
 use App\Http\Controllers\katalogController;
@@ -56,17 +59,20 @@ Route::prefix('orders')->name('orders.')->group(function () {
     Route::post('/{order}/payments', [PaymentController::class, 'store'])->name('payments.store');
     Route::post('/{order}/return', [OrderController::class, 'processReturn'])->name('return');
 });
+// ===== INVENTARIS (Anggota 4) =====
+Route::prefix('inventaris')->name('inventaris.')->group(function () {
+    Route::redirect('/', '/inventaris/products');
 
+    Route::resource('products', InvProductController::class);
 
+    Route::get('products/{product}/units/create', [InvUnitController::class, 'create'])->name('units.create');
+    Route::post('products/{product}/units', [InvUnitController::class, 'store'])->name('units.store');
+    Route::get('units/{unit}/edit', [InvUnitController::class, 'edit'])->name('units.edit');
+    Route::put('units/{unit}', [InvUnitController::class, 'update'])->name('units.update');
+    Route::delete('units/{unit}', [InvUnitController::class, 'destroy'])->name('units.destroy');
 
-
-    Route::get('/myorder/{id}', [ListController::class, 'myorder']);
-
-
-
-    Route::post('/make', [MakeOrderController::class, 'store'])
-        ->name('make-order.store');
-
-
-Route::post('/order/{id}/cancel', [MakeOrderController::class, 'cancel'])
-    ->name('order.cancel');
+    Route::get('maintenance', [InvMaintenanceController::class, 'index'])->name('maintenance.index');
+    Route::get('units/{unit}/maintenance/create', [InvMaintenanceController::class, 'create'])->name('maintenance.create');
+    Route::post('units/{unit}/maintenance', [InvMaintenanceController::class, 'store'])->name('maintenance.store');
+    Route::patch('maintenance/{maintenance}/complete', [InvMaintenanceController::class, 'complete'])->name('maintenance.complete');
+});

@@ -3,8 +3,11 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\SessionController;
 use App\Http\Controllers\katalogController;
+use App\Http\Controllers\ListController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PaymentController;
+use App\Http\Controllers\MakeOrderController;
+
 
 // Halaman utama langsung diarahkan ke login
 Route::redirect('/', '/login');
@@ -53,3 +56,17 @@ Route::prefix('orders')->name('orders.')->group(function () {
     Route::post('/{order}/payments', [PaymentController::class, 'store'])->name('payments.store');
     Route::post('/{order}/return', [OrderController::class, 'processReturn'])->name('return');
 });
+
+
+
+
+    Route::get('/myorder/{id}', [ListController::class, 'myorder']);
+
+
+
+    Route::post('/make', [MakeOrderController::class, 'store'])
+        ->name('make-order.store');
+
+
+Route::post('/order/{id}/cancel', [MakeOrderController::class, 'cancel'])
+    ->name('order.cancel');

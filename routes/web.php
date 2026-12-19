@@ -46,7 +46,7 @@ Route::middleware(['admin.only'])->group(function () {
 
 
 Route::get('/customers',[CustomerController::class, 'index'])
-    ->name('customer.index');
+    ->name('customers.index');
 
 
 

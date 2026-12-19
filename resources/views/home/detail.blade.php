@@ -93,7 +93,7 @@
             </h2>
 
             <p class="mt-4 text-2xl font-bold text-gray-900 dark:text-white">
-                Rp{{ number_format($katalog->price_per_day, 0, ',', '.') }}
+                Rp{{ number_format($katalog->price, 0, ',', '.') }}
 
                 <span class="text-xs font-normal text-gray-400">
                     / 24 jam

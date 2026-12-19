@@ -35,6 +35,8 @@ Route::get('/dash', function () {
 
 });
 
+Route::get('/home',[katalogController::class, 'index'])
+    ->name('home.index');
 
 Route::view('/cust', 'cust');
 
@@ -44,6 +46,12 @@ Route::middleware(['admin.only'])->group(function () {
 
 Route::get('/home', [KatalogController::class, 'index'])
     ->name('home.index');
+
+Route::get('/customers',[CustomerController::class, 'index'])
+    ->name('customers.index');
+
+
+
 
 
     Route::view('/dash', 'dashboard' );
@@ -90,6 +98,11 @@ Route::get('/myorder/{id}', [ListController::class, 'myorder']);
 
 Route::post('/order/{id}/cancel', [MakeOrderController::class, 'cancel'])
     ->name('order.cancel');
+
+    Route::prefix('make-order')->name('make-order.')->group(function () {
+    Route::get('/', [MakeOrderController::class, 'index'])->name('index');
+    Route::post('/', [MakeOrderController::class, 'store'])->name('store');
+});
 use App\Http\Controllers\CalendarController;
 
 Route::get('/calendar', [CalendarController::class, 'index'])->name('calendar.index');

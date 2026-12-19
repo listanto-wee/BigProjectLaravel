@@ -25,14 +25,18 @@
 
     <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
         <h2 class="text-lg font-semibold text-slate-800 mb-3">Riwayat Booking</h2>
-        @forelse ($customer->bookings as $booking)
-            <div class="py-2 border-b last:border-b-0 flex justify-between text-sm">
-                <span>{{ $booking->booking_code ?? 'Booking #' . $booking->id }} ({{ $booking->start_date }} s/d {{ $booking->end_date }})</span>
-                <span class="font-medium uppercase text-xs px-2 py-1 rounded bg-slate-100">{{ $booking->status }}</span>
-            </div>
-        @empty
-            <p class="text-sm text-slate-500">Belum ada riwayat booking.</p>
-        @endforelse
+        @if (\Illuminate\Support\Facades\Schema::hasTable('bookings'))
+            @forelse ($customer->bookings as $booking)
+                <div class="py-2 border-b last:border-b-0 flex justify-between text-sm">
+                    <span>{{ $booking->booking_code ?? 'Booking #' . $booking->id }} ({{ $booking->start_date }} s/d {{ $booking->end_date }})</span>
+                    <span class="font-medium uppercase text-xs px-2 py-1 rounded bg-slate-100">{{ $booking->status }}</span>
+                </div>
+            @empty
+                <p class="text-sm text-slate-500">Belum ada riwayat booking.</p>
+            @endforelse
+        @else
+            <p class="text-sm text-slate-500">Fitur booking belum tersedia (tabel bookings belum dibuat).</p>
+        @endif
     </div>
 
     <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">

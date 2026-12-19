@@ -15,7 +15,7 @@ class CustomerController extends Controller
 
         $customers = Customer::query()
             ->with('user')
-            ->withCount(['bookings', 'orders'])
+            ->withCount('orders')
             ->when($search, function ($query, $search) {
                 $query->where(function ($q) use ($search) {
                     $q->where('customer_code', 'like', "%{$search}%")
@@ -33,16 +33,18 @@ class CustomerController extends Controller
     }
 
     public function create()
-    {
-        $users = User::where('role', 'customer')
-            ->doesntHave('customer')
-            ->orderBy('name')
-            ->get();
+{
+    $usedUserIds = Customer::whereNotNull('user_id')->pluck('user_id');
 
-        $nextCode = 'CST-' . str_pad((Customer::max('id') ?? 0) + 1, 3, '0', STR_PAD_LEFT);
+    $users = User::where('role', 'customer')
+        ->whereNotIn('id', $usedUserIds)
+        ->orderBy('name')
+        ->get();
 
-        return view('customers.create', compact('users', 'nextCode'));
-    }
+    $nextCode = 'CST-' . str_pad((Customer::max('id') ?? 0) + 1, 3, '0', STR_PAD_LEFT);
+
+    return view('customers.create', compact('users', 'nextCode'));
+}
 
     public function store(Request $request)
     {
@@ -67,7 +69,6 @@ class CustomerController extends Controller
     {
         $customer->load([
             'user',
-            'bookings' => fn ($q) => $q->latest(),
             'orders' => fn ($q) => $q->latest(),
         ]);
 
@@ -75,17 +76,18 @@ class CustomerController extends Controller
     }
 
     public function edit(Customer $customer)
-    {
-        $users = User::where('role', 'customer')
-            ->where(function ($q) use ($customer) {
-                $q->doesntHave('customer')
-                    ->orWhere('id', $customer->user_id);
-            })
-            ->orderBy('name')
-            ->get();
+{
+    $usedUserIds = Customer::whereNotNull('user_id')
+        ->where('id', '!=', $customer->id)
+        ->pluck('user_id');
 
-        return view('customers.edit', compact('customer', 'users'));
-    }
+    $users = User::where('role', 'customer')
+        ->whereNotIn('id', $usedUserIds)
+        ->orderBy('name')
+        ->get();
+
+    return view('customers.edit', compact('customer', 'users'));
+}
 
     public function update(Request $request, Customer $customer)
     {
@@ -117,13 +119,12 @@ class CustomerController extends Controller
 
     public function destroy(Customer $customer)
     {
-        $hasBookings = $customer->bookings()->exists();
         $hasOrders = $customer->orders()->exists();
 
-        if ($hasBookings || $hasOrders) {
+        if ($hasOrders) {
             return redirect()
                 ->route('customers.index')
-                ->with('error', 'Pelanggan tidak dapat dihapus karena memiliki riwayat booking atau transaksi.');
+                ->with('error', 'Pelanggan tidak dapat dihapus karena memiliki riwayat transaksi.');
         }
 
         $customer->delete();

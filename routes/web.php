@@ -80,3 +80,10 @@ Route::prefix('inventaris')->name('inventaris.')->group(function () {
     Route::post('units/{unit}/maintenance', [InvMaintenanceController::class, 'store'])->name('maintenance.store');
     Route::patch('maintenance/{maintenance}/complete', [InvMaintenanceController::class, 'complete'])->name('maintenance.complete');
 });
+
+
+Route::get('/myorder/{id}', [ListController::class, 'myorder']);
+
+
+Route::post('/order/{id}/cancel', [MakeOrderController::class, 'cancel'])
+    ->name('order.cancel');

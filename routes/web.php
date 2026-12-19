@@ -10,6 +10,7 @@ use App\Http\Controllers\ListController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\MakeOrderController;
+use App\Http\Controllers\CustomerController;
 
 
 // Halaman utama langsung diarahkan ke login
@@ -34,12 +35,19 @@ Route::get('/dash', function () {
 
 });
 
+Route::get('/home',[katalogController::class, 'index'])
+    ->name('home.index');
 
 Route::view('/cust', 'cust');
 
 Route::middleware(['admin.only'])->group(function () {
     Route::resource('customers', CustomerController::class);
 });
+
+
+Route::get('/customers',[CustomerController::class, 'index'])
+    ->name('customer.index');
+
 
 
 
@@ -87,3 +95,8 @@ Route::get('/myorder/{id}', [ListController::class, 'myorder']);
 
 Route::post('/order/{id}/cancel', [MakeOrderController::class, 'cancel'])
     ->name('order.cancel');
+
+    Route::prefix('make-order')->name('make-order.')->group(function () {
+    Route::get('/', [MakeOrderController::class, 'index'])->name('index');
+    Route::post('/', [MakeOrderController::class, 'store'])->name('store');
+});

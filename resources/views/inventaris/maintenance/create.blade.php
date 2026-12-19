@@ -1,7 +1,8 @@
-@extends('inventaris.layout')
+@extends('layouts.app')
 @section('title', 'Lapor Kerusakan')
 
 @section('content')
+@include('inventaris._menu')
 <h1 class="judul mb-1 text-2xl font-bold">Lapor Kerusakan</h1>
 <p class="mb-6 text-sm text-slate-500">
     Unit: <span class="font-mono font-medium">{{ $unit->serial_number }}</span>

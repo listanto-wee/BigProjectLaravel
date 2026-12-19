@@ -1,7 +1,8 @@
-@extends('inventaris.layout')
+@extends('layouts.app')
 @section('title', 'Produk')
 
 @section('content')
+@include('inventaris._menu')
 <div class="mb-6 flex items-center justify-between">
     <h1 class="judul text-2xl font-bold">Inventaris Produk</h1>
     <a href="{{ route('inventaris.products.create') }}" class="btn rounded-lg px-4 py-2 text-sm font-medium">

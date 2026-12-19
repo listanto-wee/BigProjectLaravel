@@ -1,7 +1,8 @@
-@extends('inventaris.layout')
+@extends('layouts.app')
 @section('title', 'Tambah Produk')
 
 @section('content')
+@include('inventaris._menu')
 <h1 class="judul mb-6 text-2xl font-bold">Tambah Produk</h1>
 
 <form action="{{ route('inventaris.products.store') }}" method="POST" enctype="multipart/form-data"

@@ -1,7 +1,8 @@
-@extends('inventaris.layout')
+@extends('layouts.app')
 @section('title', $product->name)
 
 @section('content')
+@include('inventaris._menu')
 <a href="{{ route('inventaris.products.index') }}" class="text-sm text-slate-500">← Kembali ke daftar</a>
 
 <div class="mt-3 mb-8 flex gap-6 rounded-xl bg-white p-6 shadow-sm">

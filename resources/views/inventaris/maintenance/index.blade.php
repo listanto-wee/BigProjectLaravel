@@ -1,7 +1,8 @@
-@extends('inventaris.layout')
+@extends('layouts.app')
 @section('title', 'Maintenance')
 
 @section('content')
+@include('inventaris._menu')
 <div class="mb-6 flex items-center justify-between">
     <h1 class="judul text-2xl font-bold">Riwayat Maintenance</h1>
 </div>

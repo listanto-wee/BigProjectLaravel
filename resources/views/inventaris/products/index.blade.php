@@ -1,8 +1,9 @@
-@extends('layouts.app')
+{{-- Halaman daftar produk, memakai layout inventaris --}}
+@extends('inventaris.layout')
 @section('title', 'Produk')
 
 @section('content')
-@include('inventaris._menu')
+{{-- Judul halaman dan tombol tambah produk --}}
 <div class="mb-6 flex items-center justify-between">
     <h1 class="judul text-2xl font-bold">Inventaris Produk</h1>
     <a href="{{ route('inventaris.products.create') }}" class="btn rounded-lg px-4 py-2 text-sm font-medium">
@@ -10,9 +11,12 @@
     </a>
 </div>
 
+{{-- Form pencarian dan filter, pakai GET agar pilihannya muncul di URL --}}
 <form method="GET" class="mb-4 flex flex-wrap gap-3">
+    {{-- Kotak pencarian, kata kunci tetap tampil setelah dicari --}}
     <input type="text" name="q" value="{{ request('q') }}" placeholder="Cari nama, merek, atau model..."
            class="w-64 rounded-lg border border-slate-300 px-3 py-2 text-sm">
+    {{-- Pilihan kategori diambil dari data produk --}}
     <select name="category" class="rounded-lg border border-slate-300 px-3 py-2 text-sm">
         <option value="">Semua kategori</option>
         @foreach ($categories as $c)
@@ -22,8 +26,10 @@
     <button class="btn rounded-lg px-4 py-2 text-sm">Cari</button>
 </form>
 
+{{-- Tabel produk, bisa digeser ke samping di layar kecil --}}
 <div class="overflow-x-auto rounded-xl bg-white shadow-sm">
     <table class="w-full text-left text-sm">
+        {{-- Judul kolom --}}
         <thead style="background: var(--biru-muda)" class="text-slate-700">
             <tr>
                 <th class="px-4 py-3">Foto</th>
@@ -34,27 +40,34 @@
             </tr>
         </thead>
         <tbody>
+            {{-- Tampilkan produk satu per satu, @empty dipakai jika data kosong --}}
             @forelse ($products as $p)
                 <tr class="border-t border-slate-100">
                     <td class="px-4 py-3">
+                        {{-- Tampilkan foto, kalau tidak ada tampilkan kotak abu-abu --}}
                         @if ($p->image)
-                            <img src="{{ $p->image }}" class="h-12 w-12 rounded object-cover">
+                            <img src="{{ asset('storage/' . $p->image) }}" class="h-12 w-12 rounded object-cover">
                         @else
                             <div class="h-12 w-12 rounded bg-slate-200"></div>
                         @endif
                     </td>
+                    {{-- Nama, merek, dan model --}}
                     <td class="px-4 py-3">
                         <div class="font-medium">{{ $p->name }}</div>
                         <div class="text-xs text-slate-500">{{ $p->brand }} {{ $p->model }}</div>
                     </td>
                     <td class="px-4 py-3">{{ $p->category }}</td>
+                    {{-- Format harga dengan pemisah ribuan titik --}}
                     <td class="px-4 py-3">Rp {{ number_format($p->price_per_day, 0, ',', '.') }}</td>
+                    {{-- Tombol aksi: detail, edit, hapus --}}
                     <td class="px-4 py-3 text-right">
                         <a href="{{ route('inventaris.products.show', $p) }}" class="judul mr-3 font-medium">Detail</a>
                         <a href="{{ route('inventaris.products.edit', $p) }}" class="mr-3 text-slate-600">Edit</a>
+                        {{-- Muncul konfirmasi dulu sebelum produk dihapus --}}
                         <form action="{{ route('inventaris.products.destroy', $p) }}" method="POST" class="inline"
                               onsubmit="return confirm('Hapus produk ini?')">
                             @csrf
+                            {{-- Meniru method DELETE karena form HTML tidak mendukungnya --}}
                             @method('DELETE')
                             <button class="text-red-600">Hapus</button>
                         </form>
@@ -67,5 +80,6 @@
     </table>
 </div>
 
+{{-- Navigasi halaman (pagination) --}}
 <div class="mt-4">{{ $products->links() }}</div>
 @endsection

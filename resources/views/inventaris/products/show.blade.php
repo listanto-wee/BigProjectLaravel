@@ -1,5 +1,5 @@
 {{-- Halaman detail produk beserta daftar unitnya, memakai layout inventaris --}}
-@extends('inventaris.layout')
+@extends('layouts.app')
 @section('title', $product->name)
 
 @section('content')

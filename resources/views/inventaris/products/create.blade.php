@@ -1,5 +1,5 @@
 {{-- Halaman tambah produk, memakai layout inventaris --}}
-@extends('inventaris.layout')
+@extends('layouts.app')
 @section('title', 'Tambah Produk')
 
 @section('content')

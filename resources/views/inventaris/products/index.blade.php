@@ -1,15 +1,24 @@
-{{-- Halaman daftar produk, memakai layout inventaris --}}
-@extends('inventaris.layout')
+{{-- Halaman daftar produk, memakai layout utama tim --}}
+@extends('layouts.app')
 @section('title', 'Produk')
 
 @section('content')
+<div class="max-w-7xl mx-auto px-4 py-6">
 {{-- Judul halaman dan tombol tambah produk --}}
 <div class="mb-6 flex items-center justify-between">
-    <h1 class="judul text-2xl font-bold">Inventaris Produk</h1>
-    <a href="{{ route('inventaris.products.create') }}" class="btn rounded-lg px-4 py-2 text-sm font-medium">
+    <h1 class="text-2xl font-bold text-slate-800">Inventaris Produk</h1>
+    <a href="{{ route('inventaris.products.create') }}" class="rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800">
         + Tambah Produk
     </a>
 </div>
+
+{{-- Pesan berhasil atau gagal --}}
+@if (session('success'))
+    <div class="mb-4 rounded-lg border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-800">{{ session('success') }}</div>
+@endif
+@if (session('error'))
+    <div class="mb-4 rounded-lg border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800">{{ session('error') }}</div>
+@endif
 
 {{-- Form pencarian dan filter, pakai GET agar pilihannya muncul di URL --}}
 <form method="GET" class="mb-4 flex flex-wrap gap-3">
@@ -23,14 +32,14 @@
             <option value="{{ $c }}" @selected(request('category') === $c)>{{ $c }}</option>
         @endforeach
     </select>
-    <button class="btn rounded-lg px-4 py-2 text-sm">Cari</button>
+    <button class="rounded-lg bg-slate-800 px-4 py-2 text-sm text-white hover:bg-slate-700">Cari</button>
 </form>
 
 {{-- Tabel produk, bisa digeser ke samping di layar kecil --}}
 <div class="overflow-x-auto rounded-xl bg-white shadow-sm">
     <table class="w-full text-left text-sm">
         {{-- Judul kolom --}}
-        <thead style="background: var(--biru-muda)" class="text-slate-700">
+        <thead class="bg-slate-50 text-slate-700">
             <tr>
                 <th class="px-4 py-3">Foto</th>
                 <th class="px-4 py-3">Produk</th>
@@ -39,7 +48,7 @@
                 <th class="px-4 py-3 text-right">Aksi</th>
             </tr>
         </thead>
-        <tbody>
+        <tbody class="text-slate-700">
             {{-- Tampilkan produk satu per satu, @empty dipakai jika data kosong --}}
             @forelse ($products as $p)
                 <tr class="border-t border-slate-100">
@@ -60,9 +69,9 @@
                     {{-- Format harga dengan pemisah ribuan titik --}}
                     <td class="px-4 py-3">Rp {{ number_format($p->price_per_day, 0, ',', '.') }}</td>
                     {{-- Tombol aksi: detail, edit, hapus --}}
-                    <td class="px-4 py-3 text-right">
-                        <a href="{{ route('inventaris.products.show', $p) }}" class="judul mr-3 font-medium">Detail</a>
-                        <a href="{{ route('inventaris.products.edit', $p) }}" class="mr-3 text-slate-600">Edit</a>
+                    <td class="px-4 py-3 text-right whitespace-nowrap">
+                        <a href="{{ route('inventaris.products.show', $p) }}" class="mr-3 font-medium text-sky-600">Detail</a>
+                        <a href="{{ route('inventaris.products.edit', $p) }}" class="mr-3 text-amber-600">Edit</a>
                         {{-- Muncul konfirmasi dulu sebelum produk dihapus --}}
                         <form action="{{ route('inventaris.products.destroy', $p) }}" method="POST" class="inline"
                               onsubmit="return confirm('Hapus produk ini?')">
@@ -82,4 +91,5 @@
 
 {{-- Navigasi halaman (pagination) --}}
 <div class="mt-4">{{ $products->links() }}</div>
+</div>
 @endsection
